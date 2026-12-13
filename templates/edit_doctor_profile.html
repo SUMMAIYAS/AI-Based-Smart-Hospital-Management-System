@@ -1,0 +1,116 @@
+New-Item -ItemType File -Path .\templates\edit_doctor_profile.html
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Doctor Profile</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #087f8c;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button, a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #087f8c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        a {
+            background: #555;
+        }
+
+        .message {
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>✏️ Edit Doctor Profile</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Doctor Name</label>
+        <input type="text" name="name"
+               value="{{ doctor.name }}" required>
+
+        <label>Specialization</label>
+        <input type="text" name="specialization"
+               value="{{ doctor.specialization }}" required>
+
+        <label>Qualification</label>
+        <input type="text" name="qualification"
+               value="{{ doctor.qualification }}" required>
+
+        <label>Experience (Years)</label>
+        <input type="number" name="experience"
+               value="{{ doctor.experience }}" min="0" required>
+
+        <label>Phone</label>
+        <input type="text" name="phone"
+               value="{{ doctor.phone }}" required>
+
+        <label>Email</label>
+        <input type="email" name="email"
+               value="{{ doctor.email }}" required>
+
+        <label>Address</label>
+        <textarea name="address" rows="4" required>{{ doctor.address }}</textarea>
+
+        <button type="submit">💾 Save Changes</button>
+
+        <a href="{% url 'doctor_profile' %}">Cancel</a>
+    </form>
+
+</div>
+
+</body>
+</html>

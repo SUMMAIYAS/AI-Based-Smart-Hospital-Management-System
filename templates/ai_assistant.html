@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Hospital Assistant</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e0f7fa, #eef4f8);
+            margin: 0;
+            padding: 50px 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            max-width: 600px;
+            margin: auto;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.10);
+            text-align: center;
+        }
+
+        .icon {
+            font-size: 45px;
+        }
+
+        h1 {
+            color: #087f8c;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 15px;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border: 2px solid #087f8c;
+        }
+
+        button {
+            background: #087f8c;
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-top: 18px;
+        }
+
+        button:hover {
+            background: #05636d;
+        }
+
+        .result {
+            background: #e8f7f4;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 10px;
+            color: #087f8c;
+        }
+
+        .emergency {
+            background: #ffe5e5;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .notice {
+            color: #777;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="icon">🏥</div>
+
+    <h1>AI Hospital Assistant</h1>
+
+    <p class="subtitle">
+        Smart Healthcare Department Recommendation System
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <textarea
+            name="symptoms"
+            placeholder="Describe your symptoms here..."
+            required></textarea>
+
+        <br>
+
+        <button type="submit">
+            Get Department Suggestion
+        </button>
+    </form>
+
+    {% if department %}
+
+        {% if emergency %}
+            <div class="emergency">
+                <h2>⚠️ EMERGENCY ALERT!</h2>
+                <p>{{ message }}</p>
+            </div>
+
+        {% else %}
+            <div class="result">
+                <h3>Suggested Department</h3>
+                <h2>{{ department }}</h2>
+                <p>{{ message }}</p>
+            </div>
+        {% endif %}
+
+    {% endif %}
+
+    <p class="notice">
+        This tool does not diagnose medical conditions or replace a doctor.
+    </p>
+
+</div>
+
+</body>
+</html>

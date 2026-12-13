@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Emergency Request</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f8fc;
+            margin: 0;
+            padding: 40px 15px;
+        }
+
+        .container {
+            background: white;
+            max-width: 550px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #075985;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .success {
+            color: green;
+            text-align: center;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🚑 Emergency & Ambulance Request</h2>
+
+    {% if success %}
+        <p class="success">{{ success }}</p>
+    {% endif %}
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Emergency Type</label>
+        <select name="emergency_type" required>
+            <option value="">Select Emergency</option>
+            <option value="Accident">Accident</option>
+            <option value="Heart Problem">Heart Problem</option>
+            <option value="Breathing Problem">Breathing Problem</option>
+            <option value="Severe Injury">Severe Injury</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Emergency Location</label>
+        <textarea name="location" rows="3" required
+            placeholder="Enter your location"></textarea>
+
+        <label>Description</label>
+        <textarea name="description" rows="4" required
+            placeholder="Describe the emergency"></textarea>
+
+        <button type="submit">Submit Emergency Request</button>
+    </form>
+
+    <p style="text-align:center;">
+        <a href="/accounts/dashboard/">Back to Dashboard</a>
+    </p>
+
+</div>
+
+</body>
+</html>

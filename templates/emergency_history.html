@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Emergency Request History</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f8fc;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #123b5d;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #1769aa;
+            color: white;
+        }
+
+        a {
+            color: #1769aa;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🚑 Emergency Request History</h1>
+
+<div class="container">
+
+    {% if error %}
+        <p>{{ error }}</p>
+    {% else %}
+
+        <table>
+            <tr>
+                <th>Emergency Type</th>
+                <th>Location</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Ambulance</th>
+            </tr>
+
+            {% for item in emergency_requests %}
+            <tr>
+                <td>{{ item.emergency_type }}</td>
+                <td>{{ item.location }}</td>
+                <td>{{ item.request_date }}</td>
+                <td>{{ item.status }}</td>
+                <td>
+                    {% if item.ambulance %}
+                        {{ item.ambulance.ambulance_number }}
+                    {% else %}
+                        Not Assigned
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No emergency requests found.</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    {% endif %}
+<p><a href="/">Back to Home</a></p>
+
+</div>
+
+</body>
+</html>

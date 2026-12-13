@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Appointment Summary</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f8fc;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #087f8c;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #087f8c;
+            color: white;
+        }
+
+        a {
+            display: inline-block;
+            background: #087f8c;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>👨‍⚕️ Doctor Appointment Summary</h1>
+
+    <table>
+        <tr>
+            <th>Doctor Name</th>
+            <th>Specialization</th>
+            <th>Total Appointments</th>
+        </tr>
+
+        {% for doctor in doctors %}
+        <tr>
+            <td>{{ doctor.name }}</td>
+            <td>{{ doctor.specialization }}</td>
+            <td>{{ doctor.appointment_count }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">No doctors found.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <a href="/doctors/dashboard/">Back to Doctor Dashboard</a>
+
+</div>
+
+</body>
+</html>

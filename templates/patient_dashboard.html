@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Dashboard - Smart Hospital</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef5f9;
+            margin: 0;
+            padding: 25px;
+            color: #263746;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #087f8c, #12a6a0);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .header p {
+            margin-bottom: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin: 22px 0;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        h2 {
+            color: #087f8c;
+            margin-top: 0;
+            margin-bottom: 22px;
+        }
+
+        .profile {
+            text-align: center;
+        }
+
+        .profile img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #bce9e5;
+        }
+
+        .profile h3 {
+            color: #087f8c;
+            font-size: 23px;
+        }
+
+        .profile-details {
+            max-width: 500px;
+            margin: 20px auto;
+            text-align: left;
+            background: #f4fafb;
+            padding: 15px 22px;
+            border-radius: 10px;
+        }
+
+        .profile-details p {
+            padding: 7px 0;
+            border-bottom: 1px solid #e2eeee;
+        }
+
+        a {
+            display: inline-block;
+            background: #087f8c;
+            color: white;
+            padding: 11px 17px;
+            margin: 7px;
+            text-decoration: none;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+        }
+
+        .stat-card {
+            padding: 27px 15px;
+            border-radius: 13px;
+            color: white;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h3 {
+            font-size: 16px;
+            margin: 0 0 13px;
+        }
+
+        .stat-card p {
+            font-size: 34px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .total {
+            background: linear-gradient(135deg, #087f8c, #13a6a0);
+        }
+
+        .pending {
+            background: linear-gradient(135deg, #e9a23b, #f5bf55);
+        }
+
+        .confirmed {
+            background: linear-gradient(135deg, #159b65, #36bd83);
+        }
+
+        .cancelled {
+            background: linear-gradient(135deg, #dc5252, #ef7777);
+        }
+
+        .chart-label {
+            font-weight: bold;
+            margin: 18px 0 7px;
+        }
+
+        progress {
+            width: 100%;
+            height: 18px;
+            accent-color: #087f8c;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 600px;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #e2e8ed;
+            text-align: center;
+        }
+
+        th {
+            background: #087f8c;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f4fafb;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-confirmed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .hospital-message {
+            text-align: center;
+            background: #e2f5f3;
+        }
+
+        .hospital-message h2 {
+            margin-bottom: 10px;
+        }
+
+        .navigation {
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        .emergency {
+            background: #dc2626;
+        }
+
+        .history {
+            background: #1769aa;
+        }
+
+        .medical {
+            background: #159b65;
+        }
+
+        .logout {
+            background: #444;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .card {
+                padding: 17px;
+            }
+
+            .stat-card p {
+                font-size: 28px;
+            }
+
+            .profile-details {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Dashboard Header -->
+    <div class="header">
+        <h1>🏥 Smart Hospital Management System</h1>
+        <p>Welcome to Your Patient Dashboard</p>
+    </div>
+
+    <!-- Patient Profile -->
+    {% if patient %}
+
+    <div class="card profile">
+
+        <h2>👤 My Profile Details</h2>
+
+        {% if patient.photo %}
+            <img src="{{ patient.photo.url }}" alt="Patient Photo">
+        {% endif %}
+
+        <h3>{{ patient.name }}</h3>
+
+        <div class="profile-details">
+            <p><strong>Age:</strong> {{ patient.age }}</p>
+            <p><strong>Gender:</strong> {{ patient.gender }}</p>
+            <p><strong>Email:</strong> {{ patient.email }}</p>
+            <p><strong>Phone:</strong> {{ patient.phone }}</p>
+            <p><strong>Address:</strong> {{ patient.address }}</p>
+        </div>
+
+        <a href="/patients/profile/">✏️ Edit My Profile</a>
+        <a href="/patients/view-profile/">👤 View My Profile</a>
+
+    </div>
+
+    {% endif %}
+
+    <!-- Appointment Statistics -->
+    <div class="card">
+
+        <h2>📊 My Appointment Statistics</h2>
+
+        <div class="stats">
+
+            <div class="stat-card total">
+                <h3>Total Appointments</h3>
+                <p>{{ total_appointments }}</p>
+            </div>
+
+            <div class="stat-card pending">
+                <h3>Pending Appointments</h3>
+                <p>{{ pending_appointments }}</p>
+            </div>
+
+            <div class="stat-card confirmed">
+                <h3>Confirmed Appointments</h3>
+                <p>{{ confirmed_appointments }}</p>
+            </div>
+
+            <div class="stat-card cancelled">
+                <h3>Cancelled Appointments</h3>
+                <p>{{ cancelled_appointments }}</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Appointment Chart -->
+    <div class="card">
+
+        <h2>📈 Appointment Status Chart</h2>
+
+        <p class="chart-label">
+            🟠 Pending: {{ pending_appointments }}
+        </p>
+        <progress value="{{ pending_appointments }}"
+                  max="{{ total_appointments|default:1 }}"></progress>
+
+        <p class="chart-label">
+            🟢 Confirmed: {{ confirmed_appointments }}
+        </p>
+        <progress value="{{ confirmed_appointments }}"
+                  max="{{ total_appointments|default:1 }}"></progress>
+
+        <p class="chart-label">
+            🔴 Cancelled: {{ cancelled_appointments }}
+        </p>
+        <progress value="{{ cancelled_appointments }}"
+                  max="{{ total_appointments|default:1 }}"></progress>
+
+    </div>
+
+    <!-- Recent Appointments -->
+    <div class="card">
+
+        <h2>📋 My Recent Appointments</h2>
+
+        <div class="table-wrapper">
+            <table>
+
+                <tr>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+
+                {% for appointment in recent_appointments %}
+
+                <tr>
+                    <td>{{ appointment.doctor.name }}</td>
+                    <td>{{ appointment.appointment_date }}</td>
+                    <td>{{ appointment.appointment_time }}</td>
+
+                    <td>
+                        {% if appointment.status == 'Pending' %}
+                            <span class="status status-pending">Pending</span>
+
+                        {% elif appointment.status == 'Confirmed' %}
+                            <span class="status status-confirmed">Confirmed</span>
+
+                        {% elif appointment.status == 'Cancelled' %}
+                            <span class="status status-cancelled">Cancelled</span>
+
+                        {% else %}
+                            {{ appointment.status }}
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="4">No appointments found.</td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+        </div>
+
+    </div>
+
+    <!-- Hospital Message -->
+    <div class="card hospital-message">
+
+        <h2>🏥 Smart Hospital</h2>
+        <p><strong>Your health is our priority!</strong></p>
+        <p>You have successfully logged in.</p>
+
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+
+        <a href="/appointments/history/">
+            📋 Appointment History
+        </a>
+
+        <a href="/appointments/book/">
+            ➕ Book Appointment
+        </a>
+
+        <a href="/medical_records/my-records/" class="medical">
+            🏥 My Medical Records
+        </a>
+
+        <a href="/emergency/" class="emergency">
+            🚑 Emergency / Ambulance
+        </a>
+
+        <a href="/emergency/history/" class="history">
+            📋 Emergency History
+        </a>
+
+        <a href="/accounts/logout/" class="logout">
+            Logout
+        </a>
+<a href="/feedback/patient/" class="medical">
+    ⭐ Give Doctor Feedback
+</a>
+    </div>
+
+</div>
+
+</body>
+</html>

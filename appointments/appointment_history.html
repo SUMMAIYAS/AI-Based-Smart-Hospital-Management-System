@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Appointment History - Smart Hospital</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #087f8c;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #087f8c;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f8fc;
+        }
+
+        .cancel-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cancel-btn:hover {
+            background: #a71919;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #087f8c;
+            color: white;
+            padding: 11px 18px;
+            margin-top: 20px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📋 My Appointment History</h1>
+
+    <table>
+
+        <tr>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for appointment in appointments %}
+
+        <tr>
+
+            <td>{{ appointment.doctor.name }}</td>
+
+            <td>{{ appointment.appointment_date }}</td>
+
+            <td>{{ appointment.appointment_time }}</td>
+
+            <td>{{ appointment.reason }}</td>
+
+            <td class="status">
+                {{ appointment.status }}
+            </td>
+
+            <td>
+
+                {% if appointment.status == "Pending" %}
+
+                <form method="POST"
+                      action="{% url 'cancel_patient_appointment' appointment.id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="cancel-btn"
+                            onclick="return confirm('Are you sure you want to cancel this appointment?');">
+                        Cancel Appointment
+                    </button>
+
+                </form>
+
+                {% else %}
+
+                    No Action
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="6" class="empty">
+                No appointments found.
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <a href="/patients/dashboard/" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

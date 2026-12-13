@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Patient Profile</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf4f8;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #087f8c;
+        }
+
+        .photo-section {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .photo-section img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #087f8c;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, textarea {
+            display: block;
+            width: 100%;
+            padding: 11px;
+            margin-top: 6px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            background: #087f8c;
+            color: white;
+            padding: 13px;
+            border: none;
+            margin-top: 22px;
+            cursor: pointer;
+            width: 100%;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #056570;
+        }
+
+        .success {
+            color: green;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back a {
+            color: #087f8c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>👤 My Patient Profile</h1>
+
+    {% if success %}
+        <p class="success">{{ success }}</p>
+    {% endif %}
+
+    <div class="photo-section">
+        {% if patient.photo %}
+            <img src="{{ patient.photo.url }}" alt="Patient Profile Photo">
+        {% else %}
+            <p>No profile photo uploaded</p>
+        {% endif %}
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label>Name</label>
+        <input type="text" name="name" value="{{ patient.name }}" required>
+
+        <label>Age</label>
+        <input type="number" name="age" value="{{ patient.age }}" required>
+
+        <label>Gender</label>
+        <input type="text" name="gender" value="{{ patient.gender }}" required>
+
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ patient.phone }}" required>
+
+        <label>Email</label>
+        <input type="email" name="email" value="{{ patient.email }}" required>
+
+        <label>Address</label>
+        <textarea name="address" required>{{ patient.address }}</textarea>
+
+        <label>Upload New Profile Photo</label>
+        <input type="file" name="photo" accept="image/*">
+
+        <button type="submit">Update Profile</button>
+    </form>
+
+    <div class="back">
+        <a href="/patients/dashboard/">← Back to Dashboard</a>
+    </div>
+
+</div>
+
+</body>
+</html>

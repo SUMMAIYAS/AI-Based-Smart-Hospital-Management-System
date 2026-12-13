@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Smart Hospital</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f8fc;
+            color: #263746;
+        }
+
+        nav {
+            background: #087f8c;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 20px;
+            background: #e0f4f7;
+        }
+
+        .hero h1 {
+            color: #087f8c;
+            font-size: 36px;
+        }
+
+        .hero p {
+            color: #555;
+            font-size: 18px;
+        }
+
+        .services {
+            padding: 35px 7%;
+            text-align: center;
+        }
+
+        .services h2 {
+            color: #087f8c;
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px 18px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            color: #087f8c;
+        }
+
+        .card h2 {
+            color: #087f8c;
+            font-size: 32px;
+        }
+
+        .card p {
+            color: #666;
+        }
+
+        .card a {
+            display: inline-block;
+            background: #087f8c;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .card a:hover {
+            background: #05636d;
+        }
+
+        footer {
+            background: #075b64;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 35px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>🏥 Smart Hospital</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/admin/">Admin</a>
+        <a href="/ai-assistant/">AI Assistant</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>AI-Based Smart Hospital Management System</h1>
+    <p>Smart Healthcare Management for Better Patient Care</p>
+    <p>Welcome to our Smart Hospital</p>
+</section>
+
+<!-- Admin Dashboard Statistics -->
+
+<section class="services">
+
+    <h2>Hospital Admin Dashboard</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>👨‍⚕️ Total Doctors</h3>
+            <h2>{{ total_doctors }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>🧑 Total Patients</h3>
+            <h2>{{ total_patients }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>📅 Total Appointments</h3>
+            <h2>{{ total_appointments }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>📋 Medical Records</h3>
+            <h2>{{ total_records }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>🚑 Total Emergency Requests</h3>
+            <h2>{{ total_emergencies }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>⏳ Pending Appointments</h3>
+            <h2>{{ pending_appointments }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>✅ Confirmed Appointments</h3>
+            <h2>{{ confirmed_appointments }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>🚨 Pending Emergency Requests</h3>
+            <h2>{{ pending_emergencies }}</h2>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Hospital Services -->
+
+<section class="services">
+
+    <h2>Our Hospital Services</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>👨‍⚕️ Doctor Management</h3>
+            <p>Manage doctor information and details.</p>
+            <a href="/admin/doctors/doctor/">Explore</a>
+        </div>
+
+        <div class="card">
+            <h3>🧑 Patient Management</h3>
+            <p>Manage patient information and records.</p>
+            <a href="/admin/patients/patient/">Explore</a>
+        </div>
+
+        <div class="card">
+            <h3>📅 Appointment Booking</h3>
+            <p>View and manage hospital appointments.</p>
+            <a href="/appointments/book/">Book Now</a>
+        </div>
+
+        <div class="card">
+            <h3>📋 Medical Records</h3>
+            <p>Access patient medical history and records.</p>
+            <a href="/admin/medical_records/medicalrecord/">Explore</a>
+        </div>
+
+        <div class="card">
+            <h3>🤖 AI Hospital Assistant</h3>
+            <p>Get a suggested hospital department based on symptoms.</p>
+            <a href="/ai-assistant/">Try Now</a>
+        </div>
+
+        <div class="card">
+            <h3>⚙️ Hospital Admin</h3>
+            <p>Manage hospital data through the admin panel.</p>
+            <a href="/admin/">Login</a>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 AI-Based Smart Hospital Management System</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Medical Records</title>
+</head>
+<body>
+
+    <h1>🏥 Doctor Medical Records</h1>
+
+    <h2>My Patients' Medical Records</h2>
+
+    {% if records %}
+        <table border="1" cellpadding="10">
+            <tr>
+                <th>Patient Name</th>
+                <th>Date</th>
+                <th>Diagnosis</th>
+                <th>Treatment</th>
+            </tr>
+
+            {% for record in records %}
+            <tr>
+                <td>{{ record.patient.name }}</td>
+                <td>{{ record.record_date }}</td>
+                <td>{{ record.diagnosis }}</td>
+                <td>{{ record.treatment }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No medical records found.</p>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'doctor_dashboard' %}">Back to Dashboard</a>
+
+</body>
+</html>

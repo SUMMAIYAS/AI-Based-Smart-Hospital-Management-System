@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f8fc;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #087f8c;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .card {
+            background: #e0f4f7;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .count {
+            font-size: 30px;
+            font-weight: bold;
+            color: #087f8c;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #087f8c;
+            color: white;
+        }
+
+        a {
+            display: inline-block;
+            background: #087f8c;
+            color: white;
+            padding: 12px 20px;
+            margin: 10px 5px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        a:hover {
+            background: #055e68;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>👨‍⚕️ Doctor Dashboard</h1>
+
+    <div class="card-container">
+
+        <div class="card">
+            <h2>Total Doctors</h2>
+            <p class="count">{{ total_doctors }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Total Appointments</h2>
+            <p class="count">{{ total_appointments }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Pending Appointments</h2>
+            <p class="count">{{ pending_appointments }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Confirmed Appointments</h2>
+            <p class="count">{{ confirmed_appointments }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Cancelled Appointments</h2>
+            <p class="count">{{ cancelled_appointments }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Average Patient Rating</h2>
+            <p class="count">⭐ {{ average_rating }} / 5</p>
+        </div>
+
+        <div class="card">
+            <h2>Total Patient Reviews</h2>
+            <p class="count">{{ total_reviews }}</p>
+        </div>
+
+    </div>
+
+    <h2>Doctor Details</h2>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Specialization</th>
+            <th>Qualification</th>
+            <th>Experience</th>
+            <th>Phone</th>
+        </tr>
+
+        {% for doctor in doctors %}
+        <tr>
+            <td>{{ doctor.name }}</td>
+            <td>{{ doctor.specialization }}</td>
+            <td>{{ doctor.qualification }}</td>
+            <td>{{ doctor.experience }} years</td>
+            <td>{{ doctor.phone }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No doctors found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/appointments/doctor-appointments/">
+        📅 Manage Appointments
+    </a>
+
+    <a href="/">Back to Home</a>
+
+    <a href="/doctors/appointment-summary/">
+        📊 Doctor Appointment Summary
+    </a>
+
+    <a href="{% url 'doctor_medical_records' %}">
+        🏥 View Medical Records
+    </a>
+
+    <a href="/feedback/doctor/">
+        📝 Patient Feedback Notes
+    </a>
+<a href="{% url 'doctor_rating_history' %}">
+    ⭐ Rating & Review History
+    <a href="{% url 'doctor_profile' %}">
+    👤 Doctor Profile
+</a>
+
+<a href="{% url 'doctor_change_password' %}">
+    🔐 Change Password
+</a>
+</a>
+</div>
+
+</body>
+</html>

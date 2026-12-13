@@ -1,0 +1,137 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Appointment - Smart Hospital</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f8fc;
+            margin: 0;
+            padding: 40px 15px;
+        }
+
+        .container {
+            background: white;
+            max-width: 550px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #087f8c;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #087f8c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #05636d;
+        }
+
+        .success {
+            background: #d9f5e5;
+            color: #176b3a;
+            padding: 12px;
+            text-align: center;
+            border-radius: 6px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #087f8c;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🏥 Book Appointment</h1>
+
+    {% if success %}
+        <p class="success">{{ success }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Select Patient</label>
+        <select name="patient" required>
+            <option value="">Choose Patient</option>
+
+            {% for patient in patients %}
+                <option value="{{ patient.id }}">
+                    {{ patient.name }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+        <label>Select Doctor</label>
+        <select name="doctor" required>
+            <option value="">Choose Doctor</option>
+
+            {% for doctor in doctors %}
+                <option value="{{ doctor.id }}">
+                    {{ doctor.name }} - {{ doctor.specialization }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+        <label>Appointment Date</label>
+        <input type="date" name="appointment_date" required>
+
+        <label>Appointment Time</label>
+        <input type="time" name="appointment_time" required>
+
+        <label>Reason for Appointment</label>
+        <textarea name="reason" rows="4"
+                  placeholder="Enter your reason..."
+                  required></textarea>
+
+        <button type="submit">Book Appointment</button>
+
+    </form>
+
+    <a class="back" href="/">← Back to Home</a>
+
+</div>
+
+</body>
+</html>
+```

@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Rating History</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f8fc;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #087f8c;
+        }
+
+        .summary {
+            background: #e0f4f7;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .rating {
+            font-size: 28px;
+            font-weight: bold;
+            color: #087f8c;
+        }
+
+        .review {
+            background: #f5fafa;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 5px solid #087f8c;
+            border-radius: 8px;
+        }
+
+        .stars {
+            color: #e6a700;
+            font-size: 22px;
+        }
+
+        a {
+            display: inline-block;
+            background: #087f8c;
+            color: white;
+            padding: 12px 20px;
+            margin-top: 20px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>⭐ Doctor Rating & Review History</h1>
+
+    <div class="summary">
+
+        <h2>{{ doctor.name }}</h2>
+
+        <p>Average Patient Rating</p>
+
+        <div class="rating">
+            ⭐ {{ average_rating }} / 5
+        </div>
+
+        <h3>Total Reviews: {{ total_reviews }}</h3>
+
+    </div>
+
+    <h2>Patient Reviews</h2>
+
+    {% for feedback in feedbacks %}
+
+        <div class="review">
+
+            <h3>{{ feedback.patient.name }}</h3>
+
+            <div class="stars">
+                {% for star in "12345" %}
+                    {% if forloop.counter <= feedback.rating %}
+                        ★
+                    {% else %}
+                        ☆
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <p><strong>Rating:</strong> {{ feedback.rating }} / 5</p>
+
+            <p><strong>Comment:</strong></p>
+
+            <p>{{ feedback.comment }}</p>
+
+            <p>
+                <small>
+                    Date: {{ feedback.created_at|date:"d M Y, h:i A" }}
+                </small>
+            </p>
+
+        </div>
+
+    {% empty %}
+
+        <p>No patient reviews available yet.</p>
+
+    {% endfor %}
+
+    <a href="{% url 'doctor_dashboard' %}">
+        Back to Doctor Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

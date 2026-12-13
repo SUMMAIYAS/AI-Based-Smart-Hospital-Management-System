@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Appointment History</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f8fc;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 1000px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #087f8c;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #087f8c;
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #dc3545;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cancelled {
+            color: red;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #087f8c;
+        }
+        /* Appointment status colours */
+
+.status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.status-confirmed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-cancelled {
+    background: #f8d7da;
+    color: #721c24;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Appointment History Heading -->
+    <h1>📋 Appointment History</h1>
+
+    <table>
+        <tr>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        <!-- Get appointments from Django database -->
+        {% for appointment in appointments %}
+
+        <tr>
+            <td>{{ appointment.patient.name }}</td>
+            <td>{{ appointment.doctor.name }}</td>
+            <td>{{ appointment.appointment_date }}</td>
+            <td>{{ appointment.appointment_time }}</td>
+            <td>{{ appointment.reason }}</td>
+           <td>
+    {% if appointment.status == 'Confirmed' %}
+        <span class="status status-confirmed">Confirmed</span>
+
+    {% elif appointment.status == 'Pending' %}
+        <span class="status status-pending">Pending</span>
+
+    {% elif appointment.status == 'Cancelled' %}
+        <span class="status status-cancelled">Cancelled</span>
+
+    {% endif %}
+</td>
+
+            <!-- Appointment Cancellation -->
+            <td>
+
+                {% if appointment.status == 'Pending' %}
+
+                    <form method="POST"
+                          action="{% url 'cancel_patient_appointment' appointment.id %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="cancel-btn"
+                            onclick="return confirm('Are you sure you want to cancel this appointment?');">
+                            Cancel
+                        </button>
+
+                    </form>
+
+                {% elif appointment.status == 'Cancelled' %}
+
+                    <span class="cancelled">Cancelled</span>
+
+                {% else %}
+
+                    —
+
+                {% endif %}
+
+            </td>
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="7">No appointments found.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <!-- Back to Patient Dashboard -->
+    <a href="/patients/dashboard/" class="back-btn">
+    ← Back to Dashboard
+</a>
+
+    </a>
+
+</div>
+
+</body>
+</html>

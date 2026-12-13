@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Profile</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #087f8c;
+        }
+
+        .detail {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            font-size: 17px;
+        }
+
+        .detail strong {
+            display: inline-block;
+            width: 160px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #087f8c;
+            color: white;
+            padding: 12px 20px;
+            margin: 20px 8px 0 0;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .back {
+            background: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>👨‍⚕️ Doctor Profile</h1>
+
+    <div class="detail">
+        <strong>Name:</strong> {{ doctor.name }}
+    </div>
+
+    <div class="detail">
+        <strong>Specialization:</strong> {{ doctor.specialization }}
+    </div>
+
+    <div class="detail">
+        <strong>Qualification:</strong> {{ doctor.qualification }}
+    </div>
+
+    <div class="detail">
+        <strong>Experience:</strong> {{ doctor.experience }} years
+    </div>
+
+    <div class="detail">
+        <strong>Phone:</strong> {{ doctor.phone }}
+    </div>
+
+    <div class="detail">
+        <strong>Email:</strong> {{ doctor.email }}
+    </div>
+
+    <div class="detail">
+        <strong>Address:</strong> {{ doctor.address }}
+    </div>
+
+    <a href="{% url 'edit_doctor_profile' %}" class="button">
+        ✏️ Edit Profile
+    </a>
+
+    <a href="{% url 'doctor_dashboard' %}" class="button back">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

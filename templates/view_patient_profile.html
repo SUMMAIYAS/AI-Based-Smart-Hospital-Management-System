@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Patient Profile</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf4f8;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #087f8c;
+        }
+
+        img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #087f8c;
+        }
+
+        .details {
+            text-align: left;
+            background: #e0f4f7;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .details p {
+            margin: 12px 0;
+            color: #333;
+        }
+
+        a {
+            display: inline-block;
+            background: #087f8c;
+            color: white;
+            padding: 12px 20px;
+            margin: 10px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        a:hover {
+            background: #056570;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>👤 My Profile</h1>
+
+    {% if patient.photo %}
+        <img src="{{ patient.photo.url }}" alt="Patient Photo">
+    {% else %}
+        <p>No profile photo available</p>
+    {% endif %}
+
+    <div class="details">
+        <p><strong>Name:</strong> {{ patient.name }}</p>
+        <p><strong>Age:</strong> {{ patient.age }}</p>
+        <p><strong>Gender:</strong> {{ patient.gender }}</p>
+        <p><strong>Email:</strong> {{ patient.email }}</p>
+        <p><strong>Phone:</strong> {{ patient.phone }}</p>
+        <p><strong>Address:</strong> {{ patient.address }}</p>
+    </div>
+
+    <a href="/patients/profile/">Edit Profile</a>
+
+    <a href="/patients/dashboard/">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Feedback</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ccc;
+        }
+
+        h2 {
+            color: #087f8c;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #087f8c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .feedback {
+            background: #f1f5f9;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        a {
+            color: #087f8c;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>🩺 Doctor Feedback</h2>
+    <p><b>Private patient notes</b> — visible only to the doctor who created them and authorized administrators.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Select Patient</label>
+        {{ form.patient }}
+
+        <label>Write Private Note</label>
+        {{ form.note }}
+
+        <button type="submit">Save Note</button>
+    </form>
+
+    <hr>
+
+    <h2>My Patient Notes</h2>
+
+    {% for feedback in feedbacks %}
+        <div class="feedback">
+            <p><b>Patient:</b> {{ feedback.patient.name }}</p>
+            <p><b>Note:</b> {{ feedback.note }}</p>
+            <p><b>Date:</b> {{ feedback.created_at }}</p>
+        </div>
+    {% empty %}
+        <p>No patient notes added yet.</p>
+    {% endfor %}
+
+    <br>
+    <a href="/doctors/dashboard/">Back to Doctor Dashboard</a>
+
+</div>
+
+</body>
+</html>

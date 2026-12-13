@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Appointment</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #243b64;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            margin-top: 22px;
+            padding: 12px 22px;
+            background: #198754;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #243b64;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Appointment</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Patient Name</label>
+        <select name="patient" required>
+            {% for patient in patients %}
+                <option value="{{ patient.id }}"
+                {% if patient.id == appointment.patient.id %}selected{% endif %}>
+                    {{ patient.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Doctor Name</label>
+        <select name="doctor" required>
+            {% for doctor in doctors %}
+                <option value="{{ doctor.id }}"
+                {% if doctor.id == appointment.doctor.id %}selected{% endif %}>
+                    {{ doctor.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Appointment Date</label>
+        <input
+            type="date"
+            name="appointment_date"
+            value="{{ appointment.appointment_date|date:'Y-m-d' }}"
+            required
+        >
+
+        <label>Appointment Time</label>
+        <input
+            type="time"
+            name="appointment_time"
+            value="{{ appointment.appointment_time|time:'H:i' }}"
+            required
+        >
+
+        <label>Reason</label>
+        <textarea name="reason" rows="4" required>{{ appointment.reason }}</textarea>
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <a class="back" href="{% url 'admin_appointment_dashboard' %}">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

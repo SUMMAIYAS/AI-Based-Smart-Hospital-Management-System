@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Feedback</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ccc;
+        }
+
+        h2 {
+            color: #087f8c;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #087f8c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .feedback {
+            background: #f1f5f9;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        a {
+            color: #087f8c;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>⭐ Patient Feedback</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Select Doctor</label>
+        {{ form.doctor }}
+
+        <label>Give Rating</label>
+        {{ form.rating }}
+
+        <label>Write Your Feedback</label>
+        {{ form.comment }}
+
+        <button type="submit">Submit Feedback</button>
+    </form>
+
+    <hr>
+
+    <h2>My Feedback History</h2>
+
+    {% for feedback in feedbacks %}
+        <div class="feedback">
+            <p><b>Doctor:</b> {{ feedback.doctor.name }}</p>
+            <p><b>Rating:</b> {{ feedback.rating }} / 5 ⭐</p>
+            <p><b>Comment:</b> {{ feedback.comment }}</p>
+            <p><b>Date:</b> {{ feedback.created_at }}</p>
+        </div>
+    {% empty %}
+        <p>No feedback submitted yet.</p>
+    {% endfor %}
+
+    <br>
+    <a href="/patients/dashboard/">Back to Patient Dashboard</a>
+
+</div>
+
+</body>
+</html>
